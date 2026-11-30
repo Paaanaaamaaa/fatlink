@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+// arguments.
 static int fail(fl_status st)
 {
     fprintf(stderr, "fatlink: %s\n", fl_strerror(st));
