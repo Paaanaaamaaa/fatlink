@@ -14,7 +14,7 @@ typedef struct {
     uint64_t seed;
 } fl_args;
 
-int fl_args_parse(int argc, char **argv, fl_args *a); /* 0 ok, -1 error (already reported) */
+int fl_args_parse(int argc, char **argv, fl_args *a);
 void fl_usage(FILE *f);
 
 #endif

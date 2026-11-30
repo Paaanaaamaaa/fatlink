@@ -49,7 +49,6 @@ static const char *pick(fl_rng *r, size_t *len)
     return w;
 }
 
-/* "/word/word/..." cut to exactly n bytes */
 static void fill_path(fl_sink *s, fl_rng *r, uint64_t n)
 {
     char tok[64];
@@ -65,7 +64,6 @@ static void fill_path(fl_sink *s, fl_rng *r, uint64_t n)
     }
 }
 
-/* "word=0123456789abcdef&..." cut to exactly n bytes */
 static void fill_query(fl_sink *s, fl_rng *r, uint64_t n)
 {
     static const char H[] = "0123456789abcdef";

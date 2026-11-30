@@ -129,7 +129,6 @@ fl_status fl_decode(FILE *in, char **url_out)
 
     *url_out = NULL;
 
-    /* find "~F<digit>" */
     for (;;) {
         while ((c = getc(in)) != EOF && c != '~')
             ;
