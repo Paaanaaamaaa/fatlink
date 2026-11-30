@@ -22,3 +22,8 @@ flags:
 - the default prefix is `https://fatlink.example` you can change it using `-b ` . `./build/fatlink -b "https://mysite.dev" -x 200 "https://example.com"`
 
 
+i also added a gui but it is so bad to use that you will not wanna use it. 
+to make the gui version run `make gui`
+
+
+to use it, run `./build/fatlink-gui`
