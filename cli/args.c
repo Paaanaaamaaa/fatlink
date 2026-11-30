@@ -7,24 +7,14 @@
 void fl_usage(FILE *f)
 {
     fprintf(f,
-        "fatlink " FL_VERSION " - make URLs absurdly long, losslessly\n"
+        "fatlink " FL_VERSION " useless thing i made.\n"
         "\n"
         "usage:\n"
         "  fatlink [-x MULT] [-o FILE] [-b BASE] [-S SEED] <url>\n"
-        "  fatlink -d [-f FILE | <fatlink> | -]     decode (stdin if no argument)\n"
-        "  fatlink -s -x MULT <url>                 print resulting size in bytes\n"
+        "  fatlink -d [-f FILE | <fatlink> | -]     )\n"
+        "  fatlink -s -x MULT <url>                 \n"
         "\n"
-        "options:\n"
-        "  -x MULT   length multiplier, 1..10000000000 (default 200)\n"
-        "            accepts 4000, 4000x, 10k, 5m, 10g\n"
-        "  -o FILE   write the fat link to FILE instead of stdout\n"
-        "  -f FILE   read the fat link from FILE (decode mode)\n"
-        "  -b BASE   base prefix (default " FL_DEFAULT_BASE ")\n"
-        "  -S SEED   fix the padding seed (output becomes reproducible)\n"
-        "  -s        dry run: print output size only\n"
-        "  -d        decode\n"
-        "  -h        help\n"
-        "  -V        version\n");
+        );
 }
 
 int fl_args_parse(int argc, char **argv, fl_args *a)

@@ -3,8 +3,8 @@
 #include <time.h>
 
 const char *const FL_LEXICON[] = {
-    "synergy", "mega", "ultra", "extended", "elongated", "stretchy",
-    "unnecessary", "verbose", "sprawling", "lengthy", "gigantic", "protracted",
+    "synergy", "mega", "ultra", "extended", "elongated", "stretchy", "urlslkjdflkasjdf", "whigga", "dog"
+    "unnecessary", "verbose", "sprawling", "lengthy", "gigantic", "protracted", "cats", "animals"
     "expansive", "interminable", "voluminous", "colossal", "enterprise",
     "scalable", "robust", "holistic", "leverage", "paradigm", "bandwidth",
     "pipeline", "framework", "orchestrate", "mission", "critical", "redundant",
@@ -13,7 +13,7 @@ const char *const FL_LEXICON[] = {
     "odyssey", "stratosphere", "horizon", "glacial", "meandering", "rambling",
     "winding", "circuitous", "roundabout", "oversized", "jumbo", "maximal",
     "prolix", "wordy", "drawn", "outstretched", "faraway", "reaching",
-    "boundless", "vast", "immense", "humongous", "tremendous"
+    "boundless", "vast", "immense", "humongous", "tremendous", "fuck" , "regard", "you", "reddit"
 };
 const size_t FL_LEXICON_LEN = sizeof(FL_LEXICON) / sizeof(FL_LEXICON[0]);
 
