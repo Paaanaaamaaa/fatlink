@@ -6,6 +6,8 @@ SRC     := $(wildcard src/*.c) $(wildcard cli/*.c)
 OBJ     := $(patsubst %.c,$(BUILD)/%.o,$(SRC))
 BIN     := $(BUILD)/fatlink
 
+PREFIX  ?= /usr/local
+
 all: $(BIN)
 
 $(BIN): $(OBJ)
@@ -16,12 +18,14 @@ $(BUILD)/%.o: %.c
 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 install: $(BIN)
-	install -m 755 $(BIN) $(
+	install -d $(DESTDIR)$(PREFIX)/bin
+	install -m 755 $(BIN) $(DESTDIR)$(PREFIX)/bin/
+
 clean:
 	rm -rf $(BUILD)
 
 -include $(OBJ:.o=.d)
-.PHONY: all clean
+.PHONY: all clean install
 
 .PHONY: gui
 gui: $(BUILD)/fatlink-gui

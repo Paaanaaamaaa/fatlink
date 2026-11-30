@@ -1,29 +1,57 @@
 # fatlink
-a useless thing.
-you give it a link and it gives you back a a bigger link.  anyone
-with fatlink can paste the bigger fat-link back in and get the original
 
-## build
+A small utility that turns any URL into a much longer one.
 
-    make
+The original URL is embedded (base64 + CRC32) and the rest of the link is filled with path segments and query parameters. Anyone with `fatlink` can recover the original.
 
-binary ends up in `build/fatlink`. 
+## Build
 
-to use it: `./build/fatlink`
+```sh
+make
+```
 
-you can do `./build/fatlink "https://example.com/a?b=c"`. it will generate a link 2 times longer then original one. you can change the default value in `cli/args.c `
+The binary is written to `build/fatlink`.
 
-flags:
-- `-x` : `./build/fatlink -x 3000 "https://reddit.com"` it will increase the link by 3000x
-- it also supports suffixes like k for thousand like 3k, 5k, m for million. `./build/fatlink -x 10k "https://hello.com"`
-- you can write the link to a file like `./build/fatlink -x 1m -o link.txt "https://discord.com/"` it will write it in link.txt
-- and now if you have got a fatlink and want to get the original url back you can do `./build/fatlink -d "<link>"`
-- decode also reads from a file (`-f fat.txt`)
-- the default prefix is `https://fatlink.example` you can change it using `-b ` . `./build/fatlink -b "https://mysite.dev" -x 200 "https://example.com"`
+Optional GTK GUI:
 
+```sh
+make gui
+```
 
-i also added a gui but it is so bad to use that you will not wanna use it. 
-to make the gui version run `make gui`
+Produces `build/fatlink-gui`.
 
+## Usage
 
-to use it, run `./build/fatlink-gui`
+```sh
+# Encode (default 2×)
+./build/fatlink "https://example.com/a?b=c"
+
+# Custom multiplier (supports k / m suffixes)
+./build/fatlink -x 3000 "https://reddit.com"
+./build/fatlink -x 10k  "https://hello.com"
+./build/fatlink -x 1m   "https://discord.com/"
+
+# Write output to a file
+./build/fatlink -x 1m -o fat.txt "https://example.com"
+
+# Custom base URL
+./build/fatlink -b "https://mysite.dev" -x 200 "https://example.com"
+
+# Decode
+./build/fatlink -d "https://fatlink.example/~F1...."
+./build/fatlink -d -f fat.txt
+```
+
+## Options
+
+| Flag | Description |
+|------|-------------|
+| `-x MULT` | Length multiplier (default: 2). Accepts `k` / `m` suffixes |
+| `-o FILE` | Write the fat link to a file |
+| `-b BASE` | Base URL prefix (default: `https://fatlink.example`) |
+| `-d`      | Decode mode |
+| `-f FILE` | Read a fat link from a file (decode mode) |
+
+## License
+
+MIT

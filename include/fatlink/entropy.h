@@ -4,7 +4,9 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct { uint64_t s; } fl_rng;
+typedef struct {
+    uint64_t s;
+} fl_rng;
 
 void fl_rng_seed(fl_rng *r, uint64_t seed);
 uint64_t fl_rng_next(fl_rng *r);

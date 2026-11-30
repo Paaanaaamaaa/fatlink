@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-// arguments.
+
 static int fail(fl_status st)
 {
     fprintf(stderr, "fatlink: %s\n", fl_strerror(st));
@@ -28,13 +28,18 @@ static int do_encode(const fl_args *a)
 
     if (a->out) {
         out = fopen(a->out, "wb");
-        if (!out) { perror(a->out); return 1; }
+        if (!out) {
+            perror(a->out);
+            return 1;
+        }
     }
 
     st = fl_encode(a->positional, &o, out);
-    if (st == FL_OK && !a->out) fputc('\n', out);
+    if (st == FL_OK && !a->out)
+        fputc('\n', out);
     if (a->out) {
-        if (fclose(out) != 0 && st == FL_OK) st = FL_ERR_IO;
+        if (fclose(out) != 0 && st == FL_OK)
+            st = FL_ERR_IO;
     } else if (fflush(out) != 0 && st == FL_OK) {
         st = FL_ERR_IO;
     }
@@ -49,10 +54,16 @@ static int do_decode(const fl_args *a)
 
     if (a->in_file) {
         in = fopen(a->in_file, "rb");
-        if (!in) { perror(a->in_file); return 1; }
+        if (!in) {
+            perror(a->in_file);
+            return 1;
+        }
     } else if (a->positional) {
         in = fmemopen(a->positional, strlen(a->positional), "r");
-        if (!in) { fprintf(stderr, "fatlink: empty or unreadable input\n"); return 1; }
+        if (!in) {
+            fprintf(stderr, "fatlink: empty or unreadable input\n");
+            return 1;
+        }
     } else {
         fprintf(stderr, "fatlink: nothing to decode\n");
         fl_usage(stderr);
@@ -61,7 +72,8 @@ static int do_decode(const fl_args *a)
 
     st = fl_decode(in, &url);
     fclose(in);
-    if (st) return fail(st);
+    if (st)
+        return fail(st);
 
     puts(url);
     free(url);

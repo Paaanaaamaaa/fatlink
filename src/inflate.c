@@ -30,13 +30,15 @@ void fl_sink_put(fl_sink *s, const void *data, size_t n)
         s->len += c;
         p += c;
         n -= c;
-        if (s->len == SINK_CAP) sink_flush(s);
+        if (s->len == SINK_CAP)
+            sink_flush(s);
     }
 }
 
 fl_status fl_sink_close(fl_sink *s)
 {
-    if (!s->err) sink_flush(s);
+    if (!s->err)
+        sink_flush(s);
     free(s->buf);
     s->buf = NULL;
     return s->err ? FL_ERR_IO : FL_OK;

@@ -3,8 +3,8 @@
 #include <time.h>
 
 const char *const FL_LEXICON[] = {
-    "synergy", "mega", "ultra", "extended", "elongated", "stretchy", "urlslkjdflkasjdf", "whigga", "dog"
-    "unnecessary", "verbose", "sprawling", "lengthy", "gigantic", "protracted", "cats", "animals"
+    "synergy", "mega", "ultra", "extended", "elongated", "stretchy",
+    "unnecessary", "verbose", "sprawling", "lengthy", "gigantic", "protracted",
     "expansive", "interminable", "voluminous", "colossal", "enterprise",
     "scalable", "robust", "holistic", "leverage", "paradigm", "bandwidth",
     "pipeline", "framework", "orchestrate", "mission", "critical", "redundant",
@@ -13,13 +13,12 @@ const char *const FL_LEXICON[] = {
     "odyssey", "stratosphere", "horizon", "glacial", "meandering", "rambling",
     "winding", "circuitous", "roundabout", "oversized", "jumbo", "maximal",
     "prolix", "wordy", "drawn", "outstretched", "faraway", "reaching",
-    "boundless", "vast", "immense", "humongous", "tremendous", "fuck" , "regard", "you", "reddit"
+    "boundless", "vast", "immense", "humongous", "tremendous"
 };
 const size_t FL_LEXICON_LEN = sizeof(FL_LEXICON) / sizeof(FL_LEXICON[0]);
 
 void fl_rng_seed(fl_rng *r, uint64_t seed)
 {
-
     uint64_t z = seed + 0x9E3779B97F4A7C15ULL;
     z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
     z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
@@ -29,7 +28,6 @@ void fl_rng_seed(fl_rng *r, uint64_t seed)
 
 uint64_t fl_rng_next(fl_rng *r)
 {
-
     uint64_t x = r->s;
     x ^= x >> 12;
     x ^= x << 25;
@@ -43,7 +41,8 @@ uint64_t fl_seed_from_system(void)
     uint64_t s = 0;
     FILE *f = fopen("/dev/urandom", "rb");
     if (f) {
-        if (fread(&s, sizeof s, 1, f) != 1) s = 0;
+        if (fread(&s, sizeof s, 1, f) != 1)
+            s = 0;
         fclose(f);
     }
     if (!s)

@@ -17,9 +17,7 @@ typedef struct {
 
 fl_status fl_parse_mult(const char *s, uint64_t *out);
 
-
 fl_status fl_encode(const char *url, const fl_opts *o, FILE *out);
-
 fl_status fl_decode(FILE *in, char **url_out);
 
 #endif

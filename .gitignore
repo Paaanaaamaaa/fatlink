@@ -1,4 +1,7 @@
-#build folder
 build/
 *.o
 *.d
+*.a
+*.so
+*~
+.DS_Store

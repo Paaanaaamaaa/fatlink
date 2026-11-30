@@ -29,16 +29,25 @@ int fl_args_parse(int argc, char **argv, fl_args *a)
                 return -1;
             }
             break;
-        case 'o': a->out = optarg; break;
-        case 'f': a->in_file = optarg; break;
-        case 'b': a->base = optarg; break;
-        case 'd': a->decode = 1; break;
+        case 'o':
+            a->out = optarg;
+            break;
+        case 'f':
+            a->in_file = optarg;
+            break;
+        case 'b':
+            a->base = optarg;
+            break;
+        case 'd':
+            a->decode = 1;
+            break;
         default:
             fprintf(stderr, "fatlink: unknown option or missing value: -%c\n", optopt);
             return -1;
         }
     }
-    if (optind < argc) a->positional = argv[optind++];
+    if (optind < argc)
+        a->positional = argv[optind++];
     if (optind < argc) {
         fprintf(stderr, "fatlink: too many arguments\n");
         return -1;
