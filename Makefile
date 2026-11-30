@@ -22,3 +22,10 @@ clean:
 
 -include $(OBJ:.o=.d)
 .PHONY: all clean
+
+.PHONY: gui
+gui: $(BUILD)/fatlink-gui
+
+$(BUILD)/fatlink-gui: gui/main.c $(wildcard src/*.c)
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) $$(pkg-config --cflags gtk+-3.0) -o $@ gui/main.c $(wildcard src/*.c) $$(pkg-config --libs gtk+-3.0)
