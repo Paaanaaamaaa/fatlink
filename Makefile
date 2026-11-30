@@ -5,7 +5,6 @@ BUILD   := build
 SRC     := $(wildcard src/*.c) $(wildcard cli/*.c)
 OBJ     := $(patsubst %.c,$(BUILD)/%.o,$(SRC))
 BIN     := $(BUILD)/fatlink
-PREFIX  ?= /usr/local
 
 all: $(BIN)
 
@@ -17,10 +16,9 @@ $(BUILD)/%.o: %.c
 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 install: $(BIN)
-	install -m 755 $(BIN) $(PREFIX)/bin/fatlink
-
+	install -m 755 $(BIN) $(
 clean:
 	rm -rf $(BUILD)
 
 -include $(OBJ:.o=.d)
-.PHONY: all install clean
+.PHONY: all clean

@@ -43,12 +43,10 @@ fl_status fl_parse_mult(const char *s, uint64_t *out)
     switch (tolower((unsigned char)s[i])) {
     case 'k': m = 1000ULL;       i++; break;
     case 'm': m = 1000000ULL;    i++; break;
-    case 'g': m = 1000000000ULL; i++; break;
     default: break;
     }
     if (v > FL_MAX_MULT / m) return FL_ERR_TOOBIG;
     v *= m;
-    if (s[i] == 'x' || s[i] == 'X') i++;
     if (s[i] || v < 1) return FL_ERR_ARG;
     *out = v;
     return FL_OK;
@@ -75,13 +73,6 @@ static fl_status plan(const char *url, const fl_opts *o, size_t *n, size_t *base
     want = (uint64_t)*n * o->mult;
     *total = want > *header ? want : *header;
     return FL_OK;
-}
-
-fl_status fl_encode_size(const char *url, const fl_opts *o, uint64_t *total)
-{
-    size_t n, bl;
-    uint64_t header;
-    return plan(url, o, &n, &bl, &header, total);
 }
 
 fl_status fl_encode(const char *url, const fl_opts *o, FILE *out)
