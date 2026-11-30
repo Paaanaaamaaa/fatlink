@@ -23,6 +23,10 @@ Produces `build/fatlink-gui`.
 
 ## Usage
 
+useless
+
+
+# flags
 ```sh
 # Encode. 
 ./build/fatlink "https://example.com/a?b=c"
@@ -42,14 +46,4 @@ Produces `build/fatlink-gui`.
 ./build/fatlink -d "https://fatlink.example/~F1...."
 ./build/fatlink -d -f fat.txt
 ```
-
-## Options
-
-| Flag | Description |
-|------|-------------|
-| `-x MULT` | Length multiplier. Also accepts `k` and `m` suffixes |
-| `-o FILE` | Write the fat link to a file |
-| `-b BASE` | Base URL prefix (default: `https://fatlink.example`) |
-| `-d`      | Decode  |
-| `-f FILE` | Read a fat link from a file (decode mode) |
 
