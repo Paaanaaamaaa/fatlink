@@ -80,3 +80,103 @@ static fl_status plan(const char *url, const fl_opts *o, size_t *n, size_t *base
 fl_status fl_encode_size(const char *url, const fl_opts *o, uint64_t *total)
 {
     size_t n, bl;
+    uint64_t header;
+    return plan(url, o, &n, &bl, &header, total);
+}
+
+fl_status fl_encode(const char *url, const fl_opts *o, FILE *out)
+{
+    size_t n, bl, blen;
+    uint64_t header, total;
+    char *b64;
+    char crc[CRC_LEN];
+    fl_sink sink;
+    fl_rng rng;
+    fl_status st = plan(url, o, &n, &bl, &header, &total);
+
+    if (st) return st;
+    blen = fl_b64_len(n);
+    b64 = malloc(blen + 1);
+    if (!b64) return FL_ERR_NOMEM;
+    fl_b64_encode((const unsigned char *)url, n, b64);
+    fl_hex32(fl_crc32(url, n), crc);
+
+    st = fl_sink_open(&sink, out);
+    if (st) { free(b64); return st; }
+    fl_rng_seed(&rng, o->seed);
+
+    fl_sink_put(&sink, o->base, bl);
+    fl_sink_put(&sink, MARK, MARK_LEN);
+    fl_sink_put(&sink, b64, blen);
+    fl_sink_put(&sink, ".", 1);
+    fl_sink_put(&sink, crc, CRC_LEN);
+    fl_sink_put(&sink, "~", 1);
+    fl_inflate(&sink, &rng, total - header);
+
+    free(b64);
+    return fl_sink_close(&sink);
+}
+
+fl_status fl_decode(FILE *in, char **url_out)
+{
+    int c;
+    size_t cap = fl_b64_len(FL_MAX_URL) + 1, len = 0, on = 0;
+    char *pay;
+    char hx[CRC_LEN];
+    uint32_t want;
+    unsigned char *out;
+    fl_status st;
+
+    *url_out = NULL;
+
+    /* find "~F<digit>" */
+    for (;;) {
+        while ((c = getc(in)) != EOF && c != '~')
+            ;
+        if (c == EOF) return FL_ERR_NOTLINK;
+        c = getc(in);
+        if (c != 'F') {
+            if (c == EOF) return FL_ERR_NOTLINK;
+            ungetc(c, in);
+            continue;
+        }
+        c = getc(in);
+        if (c == '1') break;
+        if (c >= '0' && c <= '9') return FL_ERR_VERSION;
+        if (c == EOF) return FL_ERR_NOTLINK;
+        ungetc(c, in);
+    }
+    if (getc(in) != '.') return FL_ERR_FORMAT;
+
+    pay = malloc(cap);
+    if (!pay) return FL_ERR_NOMEM;
+    for (;;) {
+        c = getc(in);
+        if (c == '.') break;
+        if (c == EOF) { free(pay); return FL_ERR_FORMAT; }
+        if (len >= cap) { free(pay); return FL_ERR_TOOBIG; }
+        pay[len++] = (char)c;
+    }
+
+    for (int i = 0; i < CRC_LEN; i++) {
+        c = getc(in);
+        if (c == EOF) { free(pay); return FL_ERR_FORMAT; }
+        hx[i] = (char)c;
+    }
+    if (getc(in) != '~' || fl_unhex32(hx, &want) != 0) {
+        free(pay);
+        return FL_ERR_FORMAT;
+    }
+
+    out = malloc(len * 3 / 4 + 1);
+    if (!out) { free(pay); return FL_ERR_NOMEM; }
+    st = fl_b64_decode(pay, len, out, &on);
+    free(pay);
+    if (st == FL_OK && (on == 0 || fl_crc32(out, on) != want))
+        st = FL_ERR_CRC;
+    if (st != FL_OK) { free(out); return st; }
+
+    out[on] = '\0';
+    *url_out = (char *)out;
+    return FL_OK;
+}
